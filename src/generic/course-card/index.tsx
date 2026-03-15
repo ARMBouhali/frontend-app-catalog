@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { faCalendarAlt } from '@fortawesome/free-regular-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  Card, useMediaQuery, breakpoints, Badge,
+  Button, Card, useMediaQuery, breakpoints,
 } from '@openedx/paragon';
 import { useIntl } from '@edx/frontend-platform/i18n';
 
@@ -13,9 +15,7 @@ import { getFullImageUrl, getStartDateDisplay } from './utils';
 export const CourseCard = ({
   isLoading,
   courseId,
-  courseOrg,
   courseName,
-  courseNumber,
   courseImageUrl,
   courseStartDate,
   courseAdvertisedStart,
@@ -27,6 +27,13 @@ export const CourseCard = ({
     start: courseStartDate,
     advertisedStart: courseAdvertisedStart,
   }, intl) : null;
+  const hasStarted = Boolean(courseStartDate && new Date(courseStartDate).getTime() <= Date.now());
+  const statusLabel = hasStarted
+    ? intl.formatMessage(messages.current)
+    : intl.formatMessage(messages.startingSoon);
+  const metaLabel = hasStarted
+    ? (startDateDisplay ? intl.formatMessage(messages.startedDate, { startDate: startDateDisplay }) : null)
+    : intl.formatMessage(messages.openForEnrollment);
 
   return (
     <Card
@@ -39,27 +46,31 @@ export const CourseCard = ({
       isLoading={isLoading}
       data-testid="course-card"
     >
-      <Card.ImageCap
-        src={getFullImageUrl(courseImageUrl)}
-        fallbackSrc={noCourseImg}
-        srcAlt={`${courseName} ${courseNumber}`}
-        skeletonDuringImageLoad
-      />
-      <Card.Header
-        title={courseName}
-        subtitle={(
-          <>
-            <div>{courseNumber}</div>
-            <Badge variant="light">{courseOrg}</Badge>
-          </>
+      <div className="course-card__media">
+        <Card.ImageCap
+          src={getFullImageUrl(courseImageUrl)}
+          fallbackSrc={noCourseImg}
+          srcAlt={courseName}
+          skeletonDuringImageLoad
+        />
+        {!isLoading && (
+          <div className="course-card__media-overlay">
+            <Button variant="brand" className="course-card__learn-more-button">
+              {intl.formatMessage(messages.learnMore)}
+            </Button>
+          </div>
         )}
-        size="sm"
-      />
-      <Card.Section />
-      <Card.Footer textElement={startDateDisplay && intl.formatMessage(messages.startDate, {
-        startDate: startDateDisplay,
-      })}
-      />
+      </div>
+      <Card.Section className="course-card__body">
+        <h3 className="course-card__title">{courseName}</h3>
+        <p className="course-card__status">{statusLabel}</p>
+        {metaLabel && (
+          <p className="course-card__meta">
+            <FontAwesomeIcon icon={faCalendarAlt} className="course-card__meta-icon" />
+            <span>{metaLabel}</span>
+          </p>
+        )}
+      </Card.Section>
     </Card>
   );
 };

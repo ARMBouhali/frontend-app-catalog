@@ -1,7 +1,7 @@
 import { PluginSlot } from '@openedx/frontend-plugin-framework';
-import { Button, Icon } from '@openedx/paragon';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPlay } from '@fortawesome/free-solid-svg-icons';
 import { useIntl } from '@edx/frontend-platform/i18n';
-import { PlayCircleFilledWhite as PlayCircleFilledWhiteIcon } from '@openedx/paragon/icons';
 
 import messages from '@src/course-about/course-intro/course-media/messages';
 import CourseAboutCourseImageSlot from '@src/plugin-slots/CourseAboutCourseImageSlot';
@@ -24,18 +24,18 @@ export const CourseAboutIntroVideoButtonSlot = ({
         openVideoModal,
       }}
     >
-      <Button
-        className="border-0 p-0 position-relative"
+      <button
+        type="button"
+        className="course-media-video-trigger"
         onClick={openVideoModal}
         aria-label={intl.formatMessage(messages.playCourseIntroductionVideo)}
       >
         <CourseAboutCourseImageSlot imgSrc={courseImageSrc} altText={courseImageAltText} />
-        <Icon
-          className="position-absolute"
-          src={PlayCircleFilledWhiteIcon}
-          size="lg"
-        />
-      </Button>
+        <span className="course-media-video-trigger__caption">
+          <FontAwesomeIcon icon={faPlay} />
+          {intl.formatMessage(messages.playCourseIntroductionVideo)}
+        </span>
+      </button>
     </PluginSlot>
   );
 };

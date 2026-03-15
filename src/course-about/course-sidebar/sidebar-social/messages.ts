@@ -26,6 +26,26 @@ const messages = defineMessages({
     defaultMessage: 'Email someone to say you\'ve enrolled in this course',
     description: 'Email sharing option.',
   },
+  socialSharingLinkedIn: {
+    id: 'category.course-about.sidebar-social.social-sharing-linkedin',
+    defaultMessage: 'Post a LinkedIn update to say you\'ve enrolled in this course',
+    description: 'LinkedIn sharing option.',
+  },
+  socialSharingCopyLink: {
+    id: 'category.course-about.sidebar-social.social-sharing-copy-link',
+    defaultMessage: 'Copy the link of this page to your clipboard',
+    description: 'Copy link sharing option.',
+  },
+  socialSharingCopyLinkSuccess: {
+    id: 'category.course-about.sidebar-social.social-sharing-copy-link-success',
+    defaultMessage: 'Link copied to clipboard.',
+    description: 'Success alert after copying the current page link.',
+  },
+  socialSharingCopyLinkFailure: {
+    id: 'category.course-about.sidebar-social.social-sharing-copy-link-failure',
+    defaultMessage: 'Could not copy the link automatically. Please copy it manually from the address bar.',
+    description: 'Failure alert after attempting to copy the current page link.',
+  },
   socialSharingEmailSubject: {
     id: 'category.course-about.sidebar-social.social-sharing-email-subject',
     defaultMessage: 'Take a course with {siteName} online',

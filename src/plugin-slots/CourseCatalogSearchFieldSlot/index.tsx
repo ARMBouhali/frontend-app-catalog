@@ -1,7 +1,6 @@
 import { PluginSlot } from '@openedx/frontend-plugin-framework';
-import { breakpoints, SearchField, useMediaQuery } from '@openedx/paragon';
+import { SearchField } from '@openedx/paragon';
 import { useIntl } from '@edx/frontend-platform/i18n';
-import classNames from 'classnames';
 import { getConfig } from '@edx/frontend-platform';
 
 import messages from '@src/catalog/messages';
@@ -13,7 +12,6 @@ const CourseCatalogSearchFieldSlot = ({
   initialSearchValue,
 }: CourseCatalogSearchFieldSlotProps) => {
   const intl = useIntl();
-  const isMedium = useMediaQuery({ maxWidth: breakpoints.large.maxWidth });
 
   return (
     <PluginSlot
@@ -28,22 +26,21 @@ const CourseCatalogSearchFieldSlot = ({
       }}
     >
       {getConfig().ENABLE_COURSE_DISCOVERY && (
-        <SearchField
-          key="search-field"
-          className={classNames({
-            'w-auto mx-2.5 mb-0': isMedium,
-            'mb-4 w-25': !isMedium,
-          })}
-          placeholder={intl.formatMessage(messages.searchPlaceholder)}
-          onChange={(value: string) => {
-            setSearchInput(value);
-          }}
-          onSubmit={(value: string) => {
-            setSearchInput(value);
-            handleSearch(value);
-          }}
-          value={initialSearchValue}
-        />
+        <div className="catalog-page__search-shell">
+          <SearchField
+            key="search-field"
+            className="catalog-page__search-field"
+            placeholder={intl.formatMessage(messages.searchPlaceholder)}
+            onChange={(value: string) => {
+              setSearchInput(value);
+            }}
+            onSubmit={(value: string) => {
+              setSearchInput(value);
+              handleSearch(value);
+            }}
+            value={initialSearchValue}
+          />
+        </div>
       )}
     </PluginSlot>
   );

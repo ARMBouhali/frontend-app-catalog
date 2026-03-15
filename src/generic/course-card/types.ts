@@ -29,9 +29,7 @@ export interface Course {
 export interface CourseCardProps {
   isLoading?: boolean;
   courseId?: string;
-  courseOrg?: string;
   courseName?: string;
-  courseNumber?: string;
   courseImageUrl?: string;
   courseStartDate?: string;
   courseAdvertisedStart?: string;

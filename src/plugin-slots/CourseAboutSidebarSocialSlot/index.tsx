@@ -11,9 +11,9 @@ const CourseAboutSidebarSocialSlot = ({ socialLinks }: { socialLinks: SocialLink
 
   return (
     <Stack
-      className="justify-content-center my-3"
+      className="course-about-sidebar__socials"
       direction="horizontal"
-      gap={4}
+      gap={0}
       aria-label={intl.formatMessage(messages.socialSharingOptionsAriaLabel)}
     >
       <PluginSlot

@@ -12,6 +12,8 @@ jest.mock('@edx/frontend-platform', () => ({
     ENABLE_PROGRAMS: process.env.ENABLE_PROGRAMS,
     ENABLE_COURSE_DISCOVERY: process.env.ENABLE_COURSE_DISCOVERY,
     SUPPORT_URL: process.env.SUPPORT_URL,
+    LOGO_URL: process.env.LOGO_URL,
+    SITE_NAME: process.env.SITE_NAME,
   })),
   mergeConfig: jest.fn(),
   ensureConfig: jest.fn(),
@@ -60,6 +62,9 @@ describe('CatalogHeader', () => {
     const props = mockedHeaderProps.mock.calls[0][0];
     expect(props.mainMenuItems).toEqual(mockMenuItems.mainMenu);
     expect(props.secondaryMenuItems).toEqual(mockMenuItems.secondaryMenu);
+    expect(props.logo).toBe(process.env.LOGO_URL);
+    expect(props.logoAltText).toBe(process.env.SITE_NAME);
+    expect(props.logoDestination).toBe(`${getConfig().LMS_BASE_URL}/`);
   });
 
   it('passes correct main menu items to Header', () => {

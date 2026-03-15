@@ -22,7 +22,7 @@ export const HomePromoVideoModalContentSlot = ({
         title={intl.formatMessage(messages.videoIframeTitle)}
         width={width}
         height={height}
-        src={`//www.youtube.com/embed/${videoId}?showinfo=0`}
+        src={`//www.youtube.com/embed/${videoId}?autoplay=1&showinfo=0`}
         frameBorder="0"
         allowFullScreen
         allow={IFRAME_FEATURE_POLICY}

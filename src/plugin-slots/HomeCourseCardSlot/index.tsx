@@ -7,9 +7,7 @@ const HomeCourseCardSlot = ({ original: courseData, isLoading }: HomeCourseCardS
   const courseCardProps = {
     isLoading,
     courseId: courseData?.id,
-    courseOrg: courseData?.data.org,
     courseName: courseData?.data.content.displayName,
-    courseNumber: courseData?.data.number,
     courseImageUrl: courseData?.data.imageUrl,
     courseStartDate: courseData?.data.start,
     courseAdvertisedStart: courseData?.data.advertisedStart,

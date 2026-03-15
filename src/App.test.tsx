@@ -82,7 +82,7 @@ describe('App', () => {
       expect(screen.queryByTestId('spinner')).not.toBeInTheDocument();
     });
 
-    expect(screen.getByTestId('home-banner')).toBeInTheDocument();
+    expect(screen.getByTestId('jiltarjih-hero')).toBeInTheDocument();
   });
 
   it('renders CatalogPage with course cards at /courses route', async () => {

@@ -28,7 +28,7 @@ const CourseCatalogIntroSlot = ({
           searchString,
           courseDataResultsLength,
         })}
-        className={classNames({ 'mx-2.5': isMedium })}
+        className={classNames('catalog-page__header', { 'mx-2.5': isMedium })}
       />
     </PluginSlot>
   );

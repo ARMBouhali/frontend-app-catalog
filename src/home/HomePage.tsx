@@ -1,12 +1,23 @@
 import { Head } from '@src/generic';
-import HomeBannerSlot from '../plugin-slots/HomeBannerSlot';
-import HomeCoursesListSlot from '../plugin-slots/HomeCoursesListSlot';
+
+import {
+  HomeHeroSection,
+  HomePartnersSection,
+  HomeRecentCoursesSection,
+  HomeStepsSection,
+  HomeTestimonialsSection,
+} from './components/jiltarjih-home/JilTarjihHomeSections';
 
 const HomePage = () => (
   <>
     <Head />
-    <HomeBannerSlot />
-    <HomeCoursesListSlot />
+    <main className="jiltarjih-homepage">
+      <HomeHeroSection />
+      <HomeStepsSection />
+      <HomeRecentCoursesSection />
+      <HomePartnersSection />
+      <HomeTestimonialsSection />
+    </main>
   </>
 );
 

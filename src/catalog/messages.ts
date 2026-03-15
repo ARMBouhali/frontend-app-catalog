@@ -46,6 +46,16 @@ const messages = defineMessages({
     defaultMessage: 'No results found',
     description: 'No results found.',
   },
+  filtersTitle: {
+    id: 'category.catalog.filters-title',
+    defaultMessage: 'Filters',
+    description: 'Title for catalog filters in sidebar/dropdown.',
+  },
+  rowStatus: {
+    id: 'category.catalog.row-status',
+    defaultMessage: 'عرض {firstRow} - {lastRow} من أصل {itemCount}',
+    description: 'Text describing the visible row range and total result count.',
+  },
   organizations: {
     id: 'category.catalog.filter.organizations',
     defaultMessage: 'Organizations',

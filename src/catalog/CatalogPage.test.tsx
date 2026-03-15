@@ -31,6 +31,7 @@ jest.mock('@edx/frontend-platform/auth', () => ({
 
 const mockUseCourseListSearch = useCourseListSearch as jest.Mock;
 const mockGetConfig = getConfig as jest.Mock;
+const formatRowStatus = (firstRow: number, lastRow: number, itemCount: number) => `عرض ${firstRow} - ${lastRow} من أصل ${itemCount}`;
 
 const actualUseCourseListSearch = jest
   .requireActual('../data/course-list-search/hooks').useCourseListSearch;
@@ -148,6 +149,7 @@ describe('CatalogPage', () => {
     expect(screen.getByText(messages.exploreCourses.defaultMessage)).toBeInTheDocument();
     const searchField = screen.getByPlaceholderText(messages.searchPlaceholder.defaultMessage);
     expect(searchField).toBeInTheDocument();
+    expect(searchField.closest('.catalog-page__search-shell')).toBeInTheDocument();
   });
 
   it('should render DataTable without filters and search field when course discovery is disabled', () => {
@@ -331,7 +333,7 @@ describe('CatalogPage', () => {
 
     const rowStatus = screen.getAllByTestId('row-status')[0];
     expect(rowStatus).toHaveTextContent(
-      `Showing ${searchResults.results.length} - ${searchResults.results.length} of ${searchResults.total}.`,
+      formatRowStatus(searchResults.results.length, searchResults.results.length, searchResults.total),
     );
   });
 
@@ -586,7 +588,7 @@ describe('CatalogPage', () => {
 
       rowStatuses.forEach(rowStatus => {
         expect(rowStatus).toHaveTextContent(
-          `Showing 1 - ${mockCourseListSearchResponse.results.length} of ${mockCourseListSearchResponse.total}.`,
+          formatRowStatus(1, mockCourseListSearchResponse.results.length, mockCourseListSearchResponse.total),
         );
       });
 
@@ -613,8 +615,8 @@ describe('CatalogPage', () => {
       const courseCard = courseCards[index];
 
       expect(within(courseCard).getByText(course.data.content.displayName)).toBeInTheDocument();
-      expect(within(courseCard).getByText(course.data.content.number)).toBeInTheDocument();
-      expect(within(courseCard).getByText(course.data.org)).toBeInTheDocument();
+      expect(within(courseCard).getByText('ينطلق قريبا')).toBeInTheDocument();
+      expect(within(courseCard).getByText('التسجيلات مفتوحة')).toBeInTheDocument();
       expect(courseCard).toHaveAttribute('href', `/courses/${course.data.course}/about`);
     });
   });
@@ -845,9 +847,8 @@ describe('CatalogPage', () => {
       expect(within(courseCards[0]).getByText(
         filteredResponse.results[0].data.content.displayName,
       )).toBeInTheDocument();
-      expect(within(courseCards[0]).getByText(
-        filteredResponse.results[0].data.org,
-      )).toBeInTheDocument();
+      expect(within(courseCards[0]).getByText('ينطلق قريبا')).toBeInTheDocument();
+      expect(within(courseCards[0]).getByText('التسجيلات مفتوحة')).toBeInTheDocument();
     });
   });
 
@@ -954,7 +955,7 @@ describe('CatalogPage', () => {
     await waitFor(() => {
       const rowStatuses = screen.getAllByTestId('row-status');
       expect(rowStatuses[0]).toHaveTextContent(
-        `Showing 1 - ${mockCourseListSearchResponse.results.length} of ${mockCourseListSearchResponse.results.length}.`,
+        formatRowStatus(1, mockCourseListSearchResponse.results.length, mockCourseListSearchResponse.results.length),
       );
     });
 
@@ -971,7 +972,7 @@ describe('CatalogPage', () => {
     await waitFor(() => {
       const rowStatuses = screen.getAllByTestId('row-status');
       expect(rowStatuses[0]).toHaveTextContent(
-        `Showing 1 - ${filteredResponse.results.length} of ${filteredResponse.results.length}.`,
+        formatRowStatus(1, filteredResponse.results.length, filteredResponse.results.length),
       );
     });
   });
@@ -1021,7 +1022,7 @@ describe('CatalogPage', () => {
 
     // itemCount is passed to DataTable as courseData.total (25)
     const rowStatus = screen.getAllByTestId('row-status')[0];
-    expect(rowStatus).toHaveTextContent('Showing 1 - 3 of 25.');
+    expect(rowStatus).toHaveTextContent(formatRowStatus(1, 3, 25));
   });
 
   it('should calculate pageCount based on results length when total is not provided', () => {
@@ -1054,7 +1055,7 @@ describe('CatalogPage', () => {
 
     const rowStatus = screen.getAllByTestId('row-status')[0];
     expect(rowStatus).toHaveTextContent(
-      `Showing 1 - ${responseWithoutTotal.results.length} of ${responseWithoutTotal.results.length}.`,
+      formatRowStatus(1, responseWithoutTotal.results.length, responseWithoutTotal.results.length),
     );
   });
 
@@ -1087,7 +1088,7 @@ describe('CatalogPage', () => {
     expect(paginationNav).toBeInTheDocument();
 
     const rowStatus = screen.getAllByTestId('row-status')[0];
-    expect(rowStatus).toHaveTextContent('Showing 1 - 3 of 3.');
+    expect(rowStatus).toHaveTextContent(formatRowStatus(1, 3, 3));
   });
 
   it('should handle empty results array correctly', () => {
@@ -1134,7 +1135,7 @@ describe('CatalogPage', () => {
     // pageCount = Math.ceil(20 / 20) = 1
     // When there is only one page, dropdown button is not shown
     const rowStatus = screen.getAllByTestId('row-status')[0];
-    expect(rowStatus).toHaveTextContent('Showing 1 - 3 of 20.');
+    expect(rowStatus).toHaveTextContent(formatRowStatus(1, 3, 20));
 
     // Both navigation buttons should be disabled, because there is only one page
     const previousButton = screen.getByRole('button', { name: /Previous/i });
@@ -1170,7 +1171,7 @@ describe('CatalogPage', () => {
     expect(paginationButton).toBeInTheDocument();
 
     const rowStatus = screen.getAllByTestId('row-status')[0];
-    expect(rowStatus).toHaveTextContent('Showing 1 - 2 of 100.');
+    expect(rowStatus).toHaveTextContent(formatRowStatus(1, 2, 100));
   });
 
   it('should calculate pageCount as 0 when both total and totalCourses are 0', () => {

@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import type { CourseListSearchResponse, DataTableParams } from '@src/data/course-list-search/types';
 
 export interface TableColumnFilterChoice {
@@ -21,4 +22,6 @@ export interface CourseCatalogDataTableSlotProps {
   pageIndex: number;
   tableColumns: TableColumn[];
   handleFetchData: (params: DataTableParams) => void;
+  filtersTitle?: string;
+  RowStatusComponent?: ComponentType<{ className?: string }>;
 }

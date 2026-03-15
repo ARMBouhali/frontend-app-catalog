@@ -1,6 +1,6 @@
 import { useLocation } from 'react-router';
 import {
-  Container, Layout, Alert, useMediaQuery, breakpoints, Stack,
+  Container, Alert,
 } from '@openedx/paragon';
 import { ErrorPage } from '@edx/frontend-platform/react';
 import { getConfig } from '@edx/frontend-platform';
@@ -13,12 +13,10 @@ import CourseAboutOverviewSlot from '@src/plugin-slots/CourseAboutOverviewSlot';
 import CourseAboutSidebarSlot from '@src/plugin-slots/CourseAboutSidebarSlot';
 import { useCourseAboutData } from './data/hooks';
 import messages from './messages';
-import { GRID_LAYOUT } from './layout';
 
 const CourseAboutPage = () => {
   const intl = useIntl();
   const courseId = useLocation().pathname.split('/')[2];
-  const isSmallScreen = useMediaQuery({ maxWidth: breakpoints.large.maxWidth });
   const {
     data: courseAboutData,
     isLoading,
@@ -46,43 +44,35 @@ const CourseAboutPage = () => {
   return (
     <>
       <Head title={courseAboutData?.name || ''} />
-      <Container fluid={false} size="xl" className="py-5.5">
-        <Layout {...GRID_LAYOUT}>
-          <Layout.Element>
-            {isSmallScreen ? (
-              <Stack gap={4}>
-                <Layout.Element className="course-media-wrapper text-center">
-                  <CourseAboutCourseMediaSlot courseAboutData={courseAboutData} />
-                </Layout.Element>
-                <CourseAboutIntroSlot courseAboutData={courseAboutData} />
-                <CourseAboutOverviewSlot
-                  overviewData={courseAboutData.overview}
-                  courseId={courseId}
-                />
-                <CourseAboutSidebarSlot courseAboutData={courseAboutData} />
-              </Stack>
-            ) : (
-              <Stack gap={4}>
-                <CourseAboutIntroSlot courseAboutData={courseAboutData} />
-                <CourseAboutOverviewSlot
-                  overviewData={courseAboutData.overview}
-                  courseId={courseId}
-                />
-              </Stack>
-            )}
-          </Layout.Element>
-          <Layout.Element>
-            {!isSmallScreen && (
-            <Stack gap={4}>
-              <Layout.Element className="course-media-wrapper">
+      <article className="course-about-page">
+        <section className="course-about-hero">
+          <Container size="xl">
+            <div className="course-about-hero__layout">
+              <div className="course-about-hero__media course-media-wrapper text-center">
                 <CourseAboutCourseMediaSlot courseAboutData={courseAboutData} />
-              </Layout.Element>
-              <CourseAboutSidebarSlot courseAboutData={courseAboutData} />
-            </Stack>
-            )}
-          </Layout.Element>
-        </Layout>
-      </Container>
+              </div>
+              <div className="course-about-hero__content">
+                <CourseAboutIntroSlot courseAboutData={courseAboutData} />
+              </div>
+            </div>
+          </Container>
+        </section>
+        <section className="course-about-content">
+          <Container size="xl">
+            <div className="course-about-content__layout">
+              <div className="course-about-content__main">
+                <CourseAboutOverviewSlot
+                  overviewData={courseAboutData.overview}
+                  courseId={courseId}
+                />
+              </div>
+              <div className="course-about-content__aside">
+                <CourseAboutSidebarSlot courseAboutData={courseAboutData} />
+              </div>
+            </div>
+          </Container>
+        </section>
+      </article>
     </>
   );
 };

@@ -2,8 +2,10 @@ import { getConfig } from '@edx/frontend-platform';
 import { IntlShape } from '@edx/frontend-platform/i18n';
 import {
   BsFacebook as BsFacebookIcon,
+  BsLinkedin as BsLinkedinIcon,
   BsTwitterX as BsTwitterXIcon,
-  Email as EmailIcon,
+  Link as LinkIcon,
+  MailOutline as MailOutlineIcon,
 } from '@openedx/paragon/icons';
 
 import type { CourseAboutData } from '../../types';
@@ -54,6 +56,35 @@ export const getFacebookShareUrl = () => {
   return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
 };
 
+export const getLinkedInShareUrl = () => {
+  if (!window.location.href) { return '#'; }
+  return `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(window.location.href)}`;
+};
+
+export const copyCurrentPageUrl = async () => {
+  const currentUrl = window.location.href;
+  if (!currentUrl) { return false; }
+
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(currentUrl);
+    return true;
+  }
+
+  const textArea = document.createElement('textarea');
+  textArea.value = currentUrl;
+  textArea.setAttribute('readonly', '');
+  textArea.style.position = 'fixed';
+  textArea.style.opacity = '0';
+  document.body.appendChild(textArea);
+  textArea.select();
+
+  try {
+    return document.execCommand('copy');
+  } finally {
+    document.body.removeChild(textArea);
+  }
+};
+
 /**
  * Returns an array of social sharing link configurations
  */
@@ -73,7 +104,32 @@ export const getSocialLinks = (intl: IntlShape) => [
   {
     id: 'email',
     destination: (courseData: CourseAboutData) => getEmailShareUrl(courseData, intl),
-    icon: EmailIcon,
+    icon: MailOutlineIcon,
     screenReaderText: intl.formatMessage(messages.socialSharingEmail),
+  },
+  {
+    id: 'linkedin',
+    destination: () => getLinkedInShareUrl(),
+    icon: BsLinkedinIcon,
+    screenReaderText: intl.formatMessage(messages.socialSharingLinkedIn),
+  },
+  {
+    id: 'copy-link',
+    destination: () => '#',
+    icon: LinkIcon,
+    screenReaderText: intl.formatMessage(messages.socialSharingCopyLink),
+    onClick: async (event) => {
+      event.preventDefault();
+      try {
+        const copied = await copyCurrentPageUrl();
+        window.alert(
+          copied
+            ? intl.formatMessage(messages.socialSharingCopyLinkSuccess)
+            : intl.formatMessage(messages.socialSharingCopyLinkFailure),
+        );
+      } catch {
+        window.alert(intl.formatMessage(messages.socialSharingCopyLinkFailure));
+      }
+    },
   },
 ];

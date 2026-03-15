@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from 'react';
 import type { Icon } from '@openedx/paragon';
 
 export interface SocialLink {
@@ -5,4 +6,5 @@ export interface SocialLink {
   destination: string;
   icon: typeof Icon;
   screenReaderText: string;
+  onClick?: MouseEventHandler<HTMLElement>;
 }

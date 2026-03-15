@@ -11,9 +11,7 @@ describe('CourseCard', () => {
   const renderComponent = (course = mockCourseResponse) => render(
     <CourseCard
       courseId={course.id}
-      courseOrg={course.data.org}
       courseName={course.data.content.displayName}
-      courseNumber={course.data.number}
       courseImageUrl={course.data.imageUrl}
       courseStartDate={course.data.start}
       courseAdvertisedStart={course.data.advertisedStart}
@@ -25,15 +23,14 @@ describe('CourseCard', () => {
     renderComponent();
 
     expect(screen.getByText(mockCourseResponse.data.content.displayName)).toBeInTheDocument();
-    expect(screen.getByText(mockCourseResponse.data.org)).toBeInTheDocument();
-    expect(screen.getByText(mockCourseResponse.data.number)).toBeInTheDocument();
+    expect(screen.getByText(messages.learnMore.defaultMessage)).toBeInTheDocument();
   });
 
   it('displays advertisedStart when available', () => {
     renderComponent();
 
     expect(screen.getByText(
-      messages.startDate.defaultMessage.replace('{startDate}', mockCourseResponse.data.advertisedStart),
+      messages.startedDate.defaultMessage.replace('{startDate}', mockCourseResponse.data.advertisedStart),
     )).toBeInTheDocument();
   });
 
@@ -54,7 +51,7 @@ describe('CourseCard', () => {
     ).format(new Date(courseWithoutAdvertisedStart.data.start));
 
     expect(screen.getByText(
-      messages.startDate.defaultMessage.replace('{startDate}', expectedDate),
+      messages.startedDate.defaultMessage.replace('{startDate}', expectedDate),
     )).toBeInTheDocument();
   });
 
@@ -75,14 +72,14 @@ describe('CourseCard', () => {
     ).format(new Date(courseWithEmptyAdvertisedStart.data.start));
 
     expect(screen.getByText(
-      messages.startDate.defaultMessage.replace('{startDate}', expectedDate),
+      messages.startedDate.defaultMessage.replace('{startDate}', expectedDate),
     )).toBeInTheDocument();
   });
 
   it('renders course image with correct src and fallback', () => {
     renderComponent();
 
-    const image = screen.getByAltText(`${mockCourseResponse.data.content.displayName} ${mockCourseResponse.data.number}`);
+    const image = screen.getByAltText(mockCourseResponse.data.content.displayName);
     expect(image).toHaveAttribute('src', `${getConfig().LMS_BASE_URL}${mockCourseResponse.data.imageUrl}`);
   });
 
@@ -104,7 +101,7 @@ describe('CourseCard', () => {
     };
     renderComponent(courseWithoutStart);
 
-    expect(screen.queryByText(/Starts:/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/انطلق يوم:/)).not.toBeInTheDocument();
   });
 
   it('prioritizes advertisedStart over start date', () => {
@@ -119,7 +116,7 @@ describe('CourseCard', () => {
     renderComponent(courseWithBothDates);
 
     expect(screen.getByText(
-      messages.startDate.defaultMessage.replace('{startDate}', 'Spring 2024'),
+      messages.startedDate.defaultMessage.replace('{startDate}', 'Spring 2024'),
     )).toBeInTheDocument();
 
     const formattedStartDate = new Intl.DateTimeFormat(
@@ -127,7 +124,7 @@ describe('CourseCard', () => {
       DATE_FORMAT_OPTIONS,
     ).format(new Date(courseWithBothDates.data.start));
     expect(screen.queryByText(
-      messages.startDate.defaultMessage.replace('{startDate}', formattedStartDate),
+      messages.startedDate.defaultMessage.replace('{startDate}', formattedStartDate),
     )).not.toBeInTheDocument();
   });
 
@@ -161,8 +158,7 @@ describe('CourseCard', () => {
       renderLoadingComponent();
 
       expect(screen.queryByText(mockCourseResponse.data.content.displayName)).not.toBeInTheDocument();
-      expect(screen.queryByText(mockCourseResponse.data.org)).not.toBeInTheDocument();
-      expect(screen.queryByText(mockCourseResponse.data.number)).not.toBeInTheDocument();
+      expect(screen.queryByText(messages.learnMore.defaultMessage)).not.toBeInTheDocument();
     });
 
     it('does not display start date when loading', () => {
@@ -174,7 +170,7 @@ describe('CourseCard', () => {
     it('does not display course image when loading', () => {
       renderLoadingComponent();
 
-      const imageAlt = `${mockCourseResponse.data.content.displayName} ${mockCourseResponse.data.number}`;
+      const imageAlt = mockCourseResponse.data.content.displayName;
       expect(screen.queryByAltText(imageAlt)).not.toBeInTheDocument();
     });
   });

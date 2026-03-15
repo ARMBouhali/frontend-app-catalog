@@ -1,4 +1,3 @@
-import { Card, Container } from '@openedx/paragon';
 import { getAuthenticatedUser } from '@edx/frontend-platform/auth';
 
 import type { CourseAboutDataPartial } from '../types';
@@ -32,19 +31,17 @@ export const CourseIntro = ({ courseAboutData }: { courseAboutData: CourseAboutD
   });
 
   return (
-    <Container className="course-about-intro px-0">
-      <Card>
-        <Card.Header
-          title={<h1 className="my-0">{courseName}</h1>}
-          subtitle={courseOrg}
-        />
-        <Card.Section>
+    <div className="course-about-intro">
+      {courseOrg && <p className="course-about-intro__org">{courseOrg}</p>}
+      <h1 className="course-about-intro__title">{courseName}</h1>
+      {shortDescription && (
+        <p className="course-about-intro__description">
           {shortDescription}
-        </Card.Section>
-        <Card.Footer className="justify-content-start">
-          {renderStatusContent()}
-        </Card.Footer>
-      </Card>
-    </Container>
+        </p>
+      )}
+      <div className="course-about-intro__cta">
+        {renderStatusContent()}
+      </div>
+    </div>
   );
 };

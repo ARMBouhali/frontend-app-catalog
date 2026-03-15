@@ -1,0 +1,720 @@
+.jiltarjih-homepage {
+  background:
+    linear-gradient(180deg, #fff7ea 0%, #ffffff 26%, #f8f3eb 100%);
+  color: #26170d;
+}
+
+.jiltarjih-section {
+  padding: 4.5rem 0;
+}
+
+.jiltarjih-section--steps,
+.jiltarjih-section--services,
+.jiltarjih-section--partners {
+  background: #fff;
+  border-top: 2px dashed #d7dbe0;
+}
+
+.jiltarjih-section--courses,
+.jiltarjih-section--testimonials {
+  background: rgba(240, 242, 245, 0.9);
+}
+
+.jiltarjih-section--courses,
+.jiltarjih-section--services,
+.jiltarjih-section--testimonials {
+  padding: 5rem 0;
+}
+
+.jiltarjih-testimonials-carousel {
+  margin-top: 5.5rem;
+}
+
+.jiltarjih-section__title-block,
+.jiltarjih-section__header {
+  margin-bottom: 3.5rem;
+}
+
+.jiltarjih-section__title-block {
+  text-align: center;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.jiltarjih-section__actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.jiltarjih-section__actions--bottom {
+  margin-top: 2rem;
+  margin-bottom: 0;
+
+  .btn {
+    min-height: 3.5rem;
+    padding-inline: 1.75rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+}
+
+.jiltarjih-section__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.jiltarjih-section__eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--pgn-color-brand-base, #ed752b);
+  font-size: clamp(2.2rem, 3.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.jiltarjih-section h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.7;
+  color: rgba(79, 60, 47, 0.9);
+}
+
+.jiltarjih-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 38rem;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  &::before {
+    background:
+      linear-gradient(112deg, rgba(34, 18, 8, 0.9) 8%, rgba(34, 18, 8, 0.56) 45%, rgba(34, 18, 8, 0.2) 100%),
+      var(--jiltarjih-hero-image) center/cover no-repeat;
+    z-index: -2;
+  }
+
+  &::after {
+    background:
+      radial-gradient(circle at top left, rgba(237, 117, 43, 0.35), transparent 28%),
+      radial-gradient(circle at bottom right, rgba(251, 207, 93, 0.18), transparent 24%);
+    z-index: -1;
+  }
+}
+
+.jiltarjih-hero__inner {
+  width: 100%;
+}
+
+.jiltarjih-hero__layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: center;
+}
+
+.jiltarjih-hero__content {
+  padding: 4rem 0 3.25rem;
+  color: #fff7eb;
+}
+
+.jiltarjih-hero h1 {
+  margin-bottom: 1.4rem;
+  font-size: clamp(2.75rem, 5vw, 5rem);
+  line-height: 0.95;
+  color: var(--pgn-color-brand-base, #ed752b);
+}
+
+.jiltarjih-hero__lead {
+  max-width: 34rem;
+  margin-bottom: 2rem;
+  font-size: 1.35rem;
+  line-height: 1.95;
+  color: rgba(255, 247, 235, 0.9);
+}
+
+.jiltarjih-hero__search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.45rem 0.35rem 1rem;
+  border: 2px solid var(--pgn-color-brand-base, #ed752b);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.jiltarjih-hero__search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #26170d;
+  font-size: 1.1rem;
+  outline: 0;
+  box-shadow: none;
+}
+
+.jiltarjih-hero__search-input::placeholder {
+  color: rgba(38, 23, 13, 0.45);
+}
+
+.jiltarjih-hero__search-button {
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--pgn-color-brand-base, #ed752b);
+  font-size: 1.25rem;
+}
+
+.jiltarjih-hero__media {
+  display: flex;
+  justify-content: center;
+}
+
+.jiltarjih-hero__video-trigger {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 24px 50px rgba(20, 11, 6, 0.35);
+}
+
+.jiltarjih-hero__video-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.jiltarjih-hero__video-caption {
+  position: absolute;
+  left: 50%;
+  right: auto;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.7rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pgn-color-brand-base, #ed752b);
+  font-weight: 700;
+}
+
+.jiltarjih-steps-grid,
+.jiltarjih-services-grid,
+.jiltarjih-testimonials-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.jiltarjih-steps-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.jiltarjih-step-card,
+.jiltarjih-service-card,
+.jiltarjih-partner-card,
+.jiltarjih-testimonial-card {
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 48px rgba(41, 24, 10, 0.08);
+}
+
+.jiltarjih-step-card {
+  padding: 0 1rem;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.jiltarjih-step-card__index {
+  position: absolute;
+  inset-inline-end: -0.15rem;
+  top: -0.15rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--pgn-color-brand-base, #ed752b);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.jiltarjih-step-card__icon,
+.jiltarjih-service-card__icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  background: #221208;
+  color: #fbd47a;
+  font-size: 1.2rem;
+}
+
+.jiltarjih-step-card__icon {
+  position: relative;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: 0 auto 1.5rem;
+  border-radius: 999px;
+  border: 2px dashed #b5b0aa;
+  background: rgba(240, 242, 245, 0.9);
+  color: #6a625b;
+  font-size: 3.15rem;
+}
+
+.jiltarjih-step-card h3,
+.jiltarjih-service-card h3,
+.jiltarjih-testimonial-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+}
+
+.jiltarjih-step-card h3 {
+  font-size: 1.7rem;
+  text-align: center;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+.jiltarjih-step-card p,
+.jiltarjih-service-card p {
+  margin: 0;
+  line-height: 1.8;
+  color: #5f4a3b;
+}
+
+.jiltarjih-step-card p {
+  max-width: 18rem;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 1.35rem;
+  line-height: 1.9;
+}
+
+.jiltarjih-services-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.jiltarjih-section--services .container-xl {
+  max-width: 90rem;
+}
+
+.jiltarjih-service-card {
+  padding: 0 0.5rem;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.jiltarjih-service-card__icon {
+  width: 5.75rem;
+  height: 5.75rem;
+  margin: 0 auto 1rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--pgn-color-brand-base, #ed752b);
+  color: #fff;
+  font-size: 2.6rem;
+}
+
+.jiltarjih-service-card h3 {
+  font-size: 1.6rem;
+  text-align: center;
+  line-height: 1.35;
+  margin-bottom: 0.9rem;
+}
+
+.jiltarjih-service-card p {
+  max-width: 15rem;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.jiltarjih-recent-courses {
+  .jiltarjih-section__actions--bottom .btn,
+  .jiltarjih-section__actions--bottom .btn:hover,
+  .jiltarjih-section__actions--bottom .btn:focus,
+  .jiltarjih-section__actions--bottom .btn:active,
+  .jiltarjih-section__actions--bottom .btn:visited,
+  .course-card__learn-more-button,
+  .course-card__learn-more-button:hover,
+  .course-card__learn-more-button:focus,
+  .course-card__learn-more-button:active,
+  .course-card__learn-more-button:visited {
+    color: #fff;
+    --pgn-btn-color: #fff;
+    --pgn-btn-hover-color: #fff;
+    --pgn-btn-focus-color: #fff;
+    --pgn-btn-active-color: #fff;
+  }
+
+  .py-6.container-mw-xl.container-fluid {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .pgn__card-grid {
+    row-gap: 4rem;
+    column-gap: 4rem;
+  }
+
+  .course-card {
+    overflow: hidden;
+    border: 0;
+    border-radius: 0.4rem;
+    box-shadow: 0 18px 48px rgba(41, 24, 10, 0.08);
+    text-align: start;
+  }
+
+  .course-card .card-section {
+    background: #fff;
+  }
+
+  .course-card__media {
+    position: relative;
+    aspect-ratio: 15 / 8;
+    overflow: hidden;
+  }
+
+  .course-card__media > .pgn__card-wrapper-image-cap {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+  }
+
+  .course-card__media .pgn__card-image-cap,
+  .course-card__media .card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    max-height: none;
+  }
+
+  .course-card__media-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(20, 16, 13, 0.42);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 180ms ease;
+  }
+
+  .course-card:hover .course-card__media-overlay,
+  .course-card:focus-within .course-card__media-overlay {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .course-card__learn-more-button {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    pointer-events: auto;
+  }
+
+  .course-card__body {
+    padding: 1.25rem 1.25rem 1.5rem;
+  }
+
+  .course-card__title {
+    margin: 0 0 0.75rem;
+    color: #26170d;
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+
+  .course-card__status,
+  .course-card__meta {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .course-card__status {
+    color: #6a625b;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .course-card__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #6a625b;
+  }
+
+  .course-card__meta-icon {
+    flex: 0 0 auto;
+    color: var(--pgn-color-brand-base, #ed752b);
+    font-size: 1rem;
+  }
+}
+
+.jiltarjih-partners-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.jiltarjih-partner-card {
+  width: 150px;
+  height: 150px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5f4a3b;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.jiltarjih-testimonial-card {
+  position: relative;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3.5rem 2.75rem 2.5rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 18px 40px rgba(33, 39, 47, 0.08);
+  border: 1px solid rgba(159, 90, 34, 0.12);
+  animation: jiltarjih-testimonial-fade 450ms ease;
+}
+
+.jiltarjih-testimonial-card__quote-mark {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  width: 5.5rem;
+  height: 5.5rem;
+  transform: translate(-35%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(237, 117, 43, 0.3);
+  font-size: 3.15rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.jiltarjih-testimonial-card__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -6.25rem 0 1.5rem;
+  text-align: center;
+
+  img {
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.45rem;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    color: #9f5a22;
+    font-weight: 600;
+  }
+}
+
+.jiltarjih-testimonial-card__quote {
+  margin: 0;
+  line-height: 1.9;
+  color: #4d3b2f;
+  text-align: center;
+  font-size: 1.18rem;
+}
+
+.jiltarjih-testimonials-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.jiltarjih-testimonials-carousel__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jiltarjih-testimonials-carousel__dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jiltarjih-testimonials-carousel__dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(159, 90, 34, 0.24);
+
+  &.is-active {
+    background: #9f5a22;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .jiltarjih-steps-grid,
+  .jiltarjih-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jiltarjih-section--services .container-xl {
+    max-width: 54rem;
+  }
+
+  .jiltarjih-partner-card {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .jiltarjih-section {
+    padding: 3.5rem 0;
+  }
+
+  .jiltarjih-section__title-block,
+  .jiltarjih-section__header {
+    margin-bottom: 2.75rem;
+  }
+
+  .jiltarjih-section--courses,
+  .jiltarjih-section--services,
+  .jiltarjih-section--testimonials {
+    padding: 4rem 0;
+  }
+
+  .jiltarjih-testimonials-carousel {
+    margin-top: 5.5rem;
+  }
+
+  .jiltarjih-hero {
+    min-height: 30rem;
+  }
+
+  .jiltarjih-hero__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jiltarjih-hero__content {
+    padding: 3.25rem 0 2.5rem;
+    text-align: center;
+  }
+
+  .jiltarjih-hero__lead {
+    margin-inline: auto;
+  }
+
+  .jiltarjih-hero__search {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .jiltarjih-steps-grid,
+  .jiltarjih-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jiltarjih-section--services .container-xl {
+    max-width: 100%;
+  }
+
+  .jiltarjih-partner-card {
+    width: 96px;
+    height: 96px;
+  }
+
+  .jiltarjih-testimonials-carousel__controls {
+    flex-wrap: wrap;
+  }
+
+  .jiltarjih-testimonial-card {
+    padding: 3rem 1.5rem 1.75rem;
+  }
+
+  .jiltarjih-testimonial-card__header {
+    margin-top: -5.75rem;
+  }
+
+  .jiltarjih-testimonial-card__quote-mark {
+    width: 5rem;
+    height: 5rem;
+    font-size: 2.75rem;
+  }
+}
+
+@keyframes jiltarjih-testimonial-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

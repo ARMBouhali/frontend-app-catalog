@@ -1,5 +1,5 @@
 import {
-  Button, Container, useMediaQuery, breakpoints, Card, ActionRow,
+  Button, Container, useMediaQuery, breakpoints, ActionRow,
 } from '@openedx/paragon';
 import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
@@ -39,32 +39,28 @@ export const CourseOverview = ({ overviewData, courseId }: CourseOverviewProps) 
   }
 
   return (
-    <Container className="px-0">
-      <Card>
+    <Container className="course-about-overview-shell px-0">
+      <div className="course-about-overview-shell__inner">
         {isGlobalStaff && (
-          <Card.Header
-            actions={(
-              <ActionRow>
-                <Button
-                  as="a"
-                  size="sm"
-                  block={isExtraSmall}
-                  variant="outline-primary"
-                  href={`${getConfig().STUDIO_BASE_URL}/settings/details/${courseId}`}
-                >
-                  {intl.formatMessage(messages.viewAboutPageInStudio)}
-                </Button>
-              </ActionRow>
-            )}
-          />
+          <div className="course-about-overview-shell__actions">
+            <ActionRow>
+              <Button
+                as="a"
+                size="sm"
+                block={isExtraSmall}
+                variant="outline-primary"
+                href={`${getConfig().STUDIO_BASE_URL}/settings/details/${courseId}`}
+              >
+                {intl.formatMessage(messages.viewAboutPageInStudio)}
+              </Button>
+            </ActionRow>
+          </div>
         )}
-        <Card.Section>
-          {
-            /* eslint-disable-next-line react/no-danger */
-            <div className="course-about-overview" dangerouslySetInnerHTML={{ __html: processedOverviewData }} />
-          }
-        </Card.Section>
-      </Card>
+        {
+          /* eslint-disable-next-line react/no-danger */
+          <div className="course-about-overview" dangerouslySetInnerHTML={{ __html: processedOverviewData }} />
+        }
+      </div>
     </Container>
   );
 };

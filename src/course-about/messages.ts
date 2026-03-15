@@ -11,6 +11,11 @@ const messages = defineMessages({
     defaultMessage: 'View About Page in Studio',
     description: 'Link to view the Schedule and Details page in Studio.',
   },
+  courseOverview: {
+    id: 'catalog.course-about.course-overview',
+    defaultMessage: 'Quick Overview',
+    description: 'Heading for the course overview aside.',
+  },
 });
 
 export default messages;

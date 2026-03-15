@@ -9,7 +9,7 @@
  * Changes to it should be vetted by them (security@edx.org).
  */
 export const IFRAME_FEATURE_POLICY = (
-  'microphone *; camera *; midi *; geolocation *; encrypted-media *; clipboard-write *'
+  'autoplay *; microphone *; camera *; midi *; geolocation *; encrypted-media *; clipboard-write *'
 );
 
 export const DEFAULT_VIDEO_MODAL_HEIGHT = 500;

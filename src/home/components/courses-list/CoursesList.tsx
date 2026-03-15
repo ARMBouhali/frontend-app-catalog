@@ -1,17 +1,15 @@
 import { useIntl } from '@edx/frontend-platform/i18n';
 import {
-  Alert, Button, CardGrid, Container,
+  Alert, CardGrid, Container,
 } from '@openedx/paragon';
 import { ErrorPage } from '@edx/frontend-platform/react';
 import { getConfig } from '@edx/frontend-platform';
-import { useNavigate } from 'react-router';
 
 import { useCourseListSearch } from '@src/data/course-list-search/hooks';
 import { AlertNotification } from '@src/generic';
 import { DEFAULT_PAGE_INDEX } from '@src/data/course-list-search/constants';
 import HomeCourseCardSlot from '@src/plugin-slots/HomeCourseCardSlot';
 import { LoaderSlot } from '@src/plugin-slots/LoaderSlot';
-import { ROUTES } from '@src/routes';
 import { DEFAULT_COURSES_COUNT } from '@src/home/constants';
 
 import messages from './messages';
@@ -22,7 +20,6 @@ const CARD_GRID_LAYOUT = {
 
 const CoursesList = () => {
   const intl = useIntl();
-  const navigate = useNavigate();
 
   const maxCourses = getConfig().HOMEPAGE_COURSE_MAX || DEFAULT_COURSES_COUNT;
 
@@ -35,10 +32,6 @@ const CoursesList = () => {
     pageIndex: DEFAULT_PAGE_INDEX,
     enableCourseSortingByStartDate: getConfig().ENABLE_COURSE_SORTING_BY_START_DATE || false,
   });
-
-  const handleNavigateToCoursesPage = () => {
-    navigate(ROUTES.COURSES);
-  };
 
   if (isCoursesLoading) {
     return (
@@ -92,15 +85,6 @@ const CoursesList = () => {
               <HomeCourseCardSlot key={course.id} original={course} />
             ))}
           </CardGrid>
-          {courseData?.total > maxCourses && (
-            <Button
-              className="mt-3"
-              variant="brand"
-              onClick={handleNavigateToCoursesPage}
-            >
-              {intl.formatMessage(messages.viewAllCoursesButton)}
-            </Button>
-          )}
         </Container>
       )}
     </Container>

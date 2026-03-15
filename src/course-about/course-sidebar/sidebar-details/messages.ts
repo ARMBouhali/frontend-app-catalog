@@ -6,6 +6,11 @@ const messages = defineMessages({
     defaultMessage: 'Course number',
     description: 'Course number label.',
   },
+  organization: {
+    id: 'catalog.course-about.sidebar-details.organization',
+    defaultMessage: 'Organization',
+    description: 'Organization label.',
+  },
   classesStart: {
     id: 'catalog.course-about.sidebar-details.classes-start',
     defaultMessage: 'Classes start',
@@ -20,6 +25,26 @@ const messages = defineMessages({
     id: 'catalog.course-about.sidebar-details.estimated-effort',
     defaultMessage: 'Estimated effort',
     description: 'Estimated effort label.',
+  },
+  language: {
+    id: 'catalog.course-about.sidebar-details.language',
+    defaultMessage: 'Language',
+    description: 'Language label.',
+  },
+  pacing: {
+    id: 'catalog.course-about.sidebar-details.pacing',
+    defaultMessage: 'Pacing',
+    description: 'Pacing label.',
+  },
+  selfPaced: {
+    id: 'catalog.course-about.sidebar-details.pacing.self',
+    defaultMessage: 'Self-paced',
+    description: 'Self-paced course label.',
+  },
+  instructorPaced: {
+    id: 'catalog.course-about.sidebar-details.pacing.instructor',
+    defaultMessage: 'Instructor-paced',
+    description: 'Instructor-paced course label.',
   },
   price: {
     id: 'catalog.course-about.sidebar-details.price',

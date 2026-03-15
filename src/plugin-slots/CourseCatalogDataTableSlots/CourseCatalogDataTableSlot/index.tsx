@@ -20,6 +20,8 @@ const CourseCatalogDataTableSlot = ({
   pageIndex,
   tableColumns,
   handleFetchData,
+  filtersTitle,
+  RowStatusComponent,
 }: CourseCatalogDataTableSlotProps) => {
   const intl = useIntl();
   const isMedium = useMediaQuery({ maxWidth: breakpoints.large.maxWidth });
@@ -55,6 +57,8 @@ const CourseCatalogDataTableSlot = ({
         data={displayData?.results}
         columns={tableColumns}
         fetchData={handleFetchData}
+        filtersTitle={filtersTitle}
+        RowStatusComponent={RowStatusComponent}
         // Using course ID as a unique identifier for DataTable rows.
         // This ensures stable keys for React reconciliation, preventing cards from being
         // repopulated with different data when filtering, sorting, or paginating.
